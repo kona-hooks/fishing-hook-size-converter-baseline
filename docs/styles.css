@@ -354,6 +354,8 @@ select, input[type="number"], input[type="text"] {
   background: #f8fafc;
   overflow-x: auto;
   max-width: 100%;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .k-calib-bar {
@@ -361,9 +363,10 @@ select, input[type="number"], input[type="text"] {
   background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
   color: #fff;
   border-radius: 7px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KONA Fishing Hook Size Converter, 1:1 Screen Caliper &amp; PE Line Tool</title>
   <meta name="description" content="Open-source interactive Japanese vs. Western fishing hook millimeter converter, 1:1 screen gape matcher, JAFTMA PE line &amp; wire gauge tool, and 2026 global lead-free/barbless compliance lookup by JiangXi KONA Industrial Co., Ltd." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1d36'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EK%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -85,10 +86,14 @@
       <div class="k-grid-2">
         <div class="k-card">
           <h2 id="t2-cal-title">Step A · Screen Scale Calibration (ISO/IEC 7810 ID-1)</h2>
-          <p class="k-note" id="t2-cal-desc">Hold a standard bank/credit card (width 85.60 mm) against the blue bar below and adjust the scale slider until the edges align cleanly.</p>
+          <p class="k-note" id="t2-cal-desc">Hold a standard bank/credit card (width 85.60 mm / height 53.98 mm) against the blue bar below and adjust the scale slider until the edges align cleanly.</p>
+          <div class="k-seg" id="calib-edge-seg" style="margin-top:8px;">
+            <button type="button" class="k-seg-btn is-active" data-cedge="85.6" id="ce-width">Card Width (85.60 mm)</button>
+            <button type="button" class="k-seg-btn" data-cedge="53.98" id="ce-height">Card Height (53.98 mm)</button>
+          </div>
           <div class="k-card-calib-stage">
             <div id="calib-card-box" class="k-calib-bar" style="width: 240px;">
-              <span>85.60 mm Bank Card Ref</span>
+              <span id="calib-card-lbl">85.60 mm Bank Card Ref</span>
             </div>
           </div>
           <div class="k-slider-row">
@@ -202,9 +207,9 @@
     <div class="k-wrap k-footer-inner">
       <span id="ftr-copy">Open-source MIT Software + CC BY 4.0 Datasets · Published by JiangXi KONA Industrial Co., Ltd.</span>
       <div class="k-footer-links">
-        <a href="https://www.konacn.com/glossary/" target="_blank" rel="noopener noreferrer">Glossary</a>
-        <a href="https://www.konacn.com/oem-odm/" target="_blank" rel="noopener noreferrer">OEM / ODM</a>
-        <a href="https://www.konacn.com/guides/" target="_blank" rel="noopener noreferrer">Engineering Guides</a>
+        <a id="ftr-glossary" href="https://www.konacn.com/glossary/" target="_blank" rel="noopener noreferrer">Glossary</a>
+        <a id="ftr-oem" href="https://www.konacn.com/oem-odm/" target="_blank" rel="noopener noreferrer">OEM / ODM</a>
+        <a id="ftr-guides" href="https://www.konacn.com/guides/" target="_blank" rel="noopener noreferrer">Engineering Guides</a>
       </div>
     </div>
   </footer>

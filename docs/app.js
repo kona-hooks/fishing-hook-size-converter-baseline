@@ -10,6 +10,7 @@ let lang = "en";
 let hookMode = "jp";
 let lineType = "pe";
 let lineMode = "gou";
+let calibEdgeMm = typeof window !== "undefined" && window.innerWidth < 500 ? 53.98 : 85.6;
 let lastHookSummary = "";
 let lastPeSummary = "";
 
@@ -37,7 +38,9 @@ const I18N = {
     copy: "Copy Summary",
     copied: "Copied!",
     t2CalTitle: "Step A · Screen Scale Calibration (ISO/IEC 7810 ID-1)",
-    t2CalDesc: "Hold a standard bank/credit card (width 85.60 mm) against the blue bar below and adjust the scale slider until the edges align cleanly.",
+    t2CalDesc: "Hold a standard bank/credit card (width 85.60 mm / height 53.98 mm) against the blue bar below and adjust the scale slider until the edges align cleanly.",
+    ceWidth: "Card Width (85.60 mm)",
+    ceHeight: "Card Height (53.98 mm)",
     t2GapeTitle: "Step B · Slide to Match Your Hook Gape",
     t2StageTitle: "1:1 Screen Caliper & Bend Profile",
     t2StageHint: "Place your physical sample hook flat over the highlighted caliper zone to compare gape clearance and approximate wire thickness.",
@@ -55,6 +58,9 @@ const I18N = {
     lblRegRegion: "Region / Body",
     lblRegCat: "Rule Category",
     ftrCopy: "Open-source MIT Software + CC BY 4.0 Datasets · Published by JiangXi KONA Industrial Co., Ltd.",
+    ftrGlossary: "Glossary",
+    ftrOem: "OEM / ODM",
+    ftrGuides: "Engineering Guides",
   },
   zh: {
     hdrTitle: "鱼钩日美尺码换算基线与 1:1 屏幕比对工具",
@@ -79,7 +85,9 @@ const I18N = {
     copy: "复制结果",
     copied: "已复制",
     t2CalTitle: "第一步 · 屏幕比例校准（ISO 7810 标准银行卡）",
-    t2CalDesc: "将标准银行卡/身份证（宽 85.60 mm）横向贴在下方蓝条上，微调滑块使卡边与蓝条完全对齐。",
+    t2CalDesc: "将标准银行卡/身份证（宽 85.60 mm / 窄边高 53.98 mm）贴在下方蓝条上，微调滑块使卡边完全对齐。",
+    ceWidth: "卡宽横放 (85.60 mm)",
+    ceHeight: "卡高竖放 (53.98 mm)",
     t2GapeTitle: "第二步 · 拖动滑块比对真实鱼钩门宽",
     t2StageTitle: "1:1 屏幕卡尺与弯型轮廓",
     t2StageHint: "将待测样钩平放在下方卡尺蓝框内，即可直观比对门宽并实时匹配最接近的伊势尼/千又/丸世/美标区间。",
@@ -97,6 +105,9 @@ const I18N = {
     lblRegRegion: "适用国家 / 赛事组织",
     lblRegCat: "法规类别",
     ftrCopy: "开源 MIT 代码 + CC BY 4.0 数据集 · 江西科纳实业有限公司发布",
+    ftrGlossary: "专业术语库",
+    ftrOem: "OEM / ODM 定制",
+    ftrGuides: "工程白皮书库",
   },
 };
 
@@ -239,7 +250,11 @@ function renderCaliper() {
   const gapeMm = Number($("rng-true-gape").value);
   $("val-px-per-mm").textContent = `${pxPerMm.toFixed(2)} px/mm`;
   $("val-true-gape").textContent = `${gapeMm.toFixed(1)} mm`;
-  $("calib-card-box").style.width = `${roundNum(85.6 * pxPerMm, 1)}px`;
+  $("calib-card-box").style.width = `${roundNum(calibEdgeMm * pxPerMm, 1)}px`;
+  $("calib-card-lbl").textContent = calibEdgeMm < 60
+    ? (lang === "zh" ? "53.98 mm 银行卡短边" : "53.98 mm Card Height Ref")
+    : (lang === "zh" ? "85.60 mm 银行卡长边" : "85.60 mm Bank Card Ref");
+  document.querySelectorAll("[data-cedge]").forEach((b) => b.classList.toggle("is-active", Number(b.dataset.cedge) === calibEdgeMm));
 
   const mI = closestByGape("iseama", gapeMm);
   const mC = closestByGape("chinu", gapeMm);
@@ -251,23 +266,25 @@ function renderCaliper() {
     <div class="k-kv"><span class="k-kv-lbl">${lang === "zh" ? "丸世 / 欧美标" : "Maruseigo / Western"}</span><span class="k-kv-val">${mM.entry.label} · ${west.id.replace("_", "/")}</span></div>
   </div>`;
 
-  const gapePx = gapeMm * pxPerMm;
+  const gapePx = Math.min(180, gapeMm * pxPerMm);
   const cx = 120;
-  const shankX = Math.max(24, cx - gapePx * 0.55);
+  const shankX = Math.max(26, cx - gapePx * 0.5);
   const pointX = shankX + gapePx;
-  const bottomY = Math.min(212, 70 + gapePx * 1.45);
-  const shankTopY = 26;
-  const bendMidY = bottomY - gapePx * 0.45;
-  const pointTipY = Math.max(shankTopY + 24, bottomY - gapePx * 0.95);
+  const bottomY = Math.min(182, 58 + gapePx * 1.15);
+  const shankTopY = 22;
+  const bendMidY = bottomY - gapePx * 0.42;
+  const pointTipY = Math.max(shankTopY + 24, bottomY - gapePx * 0.88);
+  const dimY = bottomY + 18;
+  const lblY = bottomY + 38;
   const svgDraw = $("caliper-draw");
   svgDraw.innerHTML = `
-    <rect x="${shankX}" y="${pointTipY - 12}" width="${gapePx}" height="${bottomY - pointTipY + 22}" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-dasharray="4 3" stroke-width="1.2" rx="4" />
-    <line x1="${shankX}" y1="${pointTipY - 18}" x2="${pointX}" y2="${pointTipY - 18}" stroke="#0f1d36" stroke-width="1.5" />
-    <line x1="${shankX}" y1="${pointTipY - 23}" x2="${shankX}" y2="${pointTipY - 13}" stroke="#0f1d36" stroke-width="1.5" />
-    <line x1="${pointX}" y1="${pointTipY - 23}" x2="${pointX}" y2="${pointTipY - 13}" stroke="#0f1d36" stroke-width="1.5" />
-    <text x="${(shankX + pointX) / 2}" y="${pointTipY - 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f1d36">${gapeMm.toFixed(1)} mm Gape</text>
+    <rect x="${shankX}" y="${pointTipY - 10}" width="${gapePx}" height="${bottomY - pointTipY + 18}" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-dasharray="4 3" stroke-width="1.2" rx="4" />
     <path d="M ${shankX} ${shankTopY} L ${shankX} ${bendMidY} Q ${shankX} ${bottomY} ${(shankX + pointX) / 2} ${bottomY} Q ${pointX} ${bottomY} ${pointX} ${pointTipY} L ${pointX - 5} ${pointTipY + 7}" fill="none" stroke="#1e293b" stroke-width="${Math.max(2, mI.entry.wireMm * pxPerMm * 0.65)}" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="${shankX - 2}" cy="${shankTopY}" r="4.5" fill="none" stroke="#1e293b" stroke-width="2" />
+    <line x1="${shankX}" y1="${dimY}" x2="${pointX}" y2="${dimY}" stroke="#2563eb" stroke-width="1.6" />
+    <line x1="${shankX}" y1="${dimY - 5}" x2="${shankX}" y2="${dimY + 5}" stroke="#2563eb" stroke-width="1.6" />
+    <line x1="${pointX}" y1="${dimY - 5}" x2="${pointX}" y2="${dimY + 5}" stroke="#2563eb" stroke-width="1.6" />
+    <text x="${(shankX + pointX) / 2}" y="${lblY}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f1d36">${gapeMm.toFixed(1)} mm ${lang === "zh" ? "钩门宽" : "Gape"}</text>
   `;
 }
 
@@ -391,6 +408,8 @@ function applyLang() {
   $("copy-pe-btn").textContent = t.copy;
   $("t2-cal-title").textContent = t.t2CalTitle;
   $("t2-cal-desc").textContent = t.t2CalDesc;
+  $("ce-width").textContent = t.ceWidth;
+  $("ce-height").textContent = t.ceHeight;
   $("t2-gape-title").textContent = t.t2GapeTitle;
   $("t2-stage-title").textContent = t.t2StageTitle;
   $("t2-stage-hint").textContent = t.t2StageHint;
@@ -408,6 +427,9 @@ function applyLang() {
   $("lbl-reg-region").textContent = t.lblRegRegion;
   $("lbl-reg-cat").textContent = t.lblRegCat;
   $("ftr-copy").textContent = t.ftrCopy;
+  $("ftr-glossary").textContent = t.ftrGlossary;
+  $("ftr-oem").textContent = t.ftrOem;
+  $("ftr-guides").textContent = t.ftrGuides;
   populateSelectors();
   renderHookConverter();
   renderCaliper();
@@ -452,6 +474,12 @@ function wireEvents() {
 
   $("rng-px-per-mm").addEventListener("input", renderCaliper);
   $("rng-true-gape").addEventListener("input", renderCaliper);
+  document.querySelectorAll("[data-cedge]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      calibEdgeMm = Number(btn.dataset.cedge);
+      renderCaliper();
+    });
+  });
   $("px-minus").addEventListener("click", () => { $("rng-px-per-mm").value = Math.max(2.4, Number($("rng-px-per-mm").value) - 0.1).toFixed(2); renderCaliper(); });
   $("px-plus").addEventListener("click", () => { $("rng-px-per-mm").value = Math.min(7.2, Number($("rng-px-per-mm").value) + 0.1).toFixed(2); renderCaliper(); });
   $("gape-minus").addEventListener("click", () => { $("rng-true-gape").value = Math.max(4.0, Number($("rng-true-gape").value) - 0.2).toFixed(1); renderCaliper(); });
