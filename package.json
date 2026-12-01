@@ -1,0 +1,39 @@
+{
+  "name": "@kona-fishing-hooks/hook-size-baseline",
+  "version": "1.0.0",
+  "description": "Open-source Japanese vs. Western fishing hook millimeter conversion baseline, JAFTMA PE line pairing, metallurgical reference & 2026 global compliance lookup by JiangXi KONA Industrial Co., Ltd.",
+  "type": "module",
+  "main": "./src/js/index.mjs",
+  "exports": {
+    ".": "./src/js/index.mjs",
+    "./data": "./data/hook_baseline.json"
+  },
+  "bin": {
+    "kona-hook-convert": "./bin/hook-convert.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/js.test.mjs"
+  },
+  "keywords": [
+    "fishing-hooks",
+    "japanese-hook-sizes",
+    "iseama",
+    "chinu",
+    "maruseigo",
+    "sabiki",
+    "pe-line",
+    "jaftma",
+    "igfa",
+    "eu-2026-2501"
+  ],
+  "author": "JiangXi KONA Industrial Co., Ltd. <sales@kona-hooks.com>",
+  "homepage": "https://www.konacn.com/news/fishing-hook-size-chart-japanese-vs-western-millimeter-guide/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kona-fishing-hooks/fishing-hook-size-converter-baseline.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

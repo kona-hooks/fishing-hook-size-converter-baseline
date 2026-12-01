@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Fishing Hook Size Converter Baseline, JAFTMA PE Line Pairing & 2026 Global Regulatory Reference Datasets"
+message: "If you use these reference datasets or conversion tools, please cite this repository."
+type: dataset
+authors:
+  - name: "JiangXi KONA Industrial Co., Ltd."
+    website: "https://www.konacn.com/"
+    city: "Nanchang"
+    country: CN
+repository-code: "https://github.com/kona-fishing-hooks/fishing-hook-size-converter-baseline"
+url: "https://www.konacn.com/news/fishing-hook-size-chart-japanese-vs-western-millimeter-guide/"
+license: "MIT AND CC-BY-4.0"
+version: "1.0.0"
+date-released: "2026-12-01"
+keywords:
+  - fishing-hooks
+  - japanese-hook-sizes
+  - jaftma
+  - astm-b850
+  - eu-2026-2501
+  - igfa

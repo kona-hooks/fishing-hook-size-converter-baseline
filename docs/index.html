@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KONA Fishing Hook Size Converter, 1:1 Screen Caliper &amp; PE Line Tool</title>
+  <meta name="description" content="Open-source interactive Japanese vs. Western fishing hook millimeter converter, 1:1 screen gape matcher, JAFTMA PE line &amp; wire gauge tool, and 2026 global lead-free/barbless compliance lookup by JiangXi KONA Industrial Co., Ltd." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="k-header">
+    <div class="k-wrap k-header-inner">
+      <div class="k-brand">
+        <div class="k-brand-badge" aria-hidden="true">KONA</div>
+        <div>
+          <h1 id="hdr-title">Fishing Hook Size Baseline &amp; 1:1 Caliper</h1>
+          <p id="hdr-sub" class="k-sub">Open Engineering Toolkit · JiangXi KONA Industrial Co., Ltd. (MIT / CC BY 4.0)</p>
+        </div>
+      </div>
+      <div class="k-actions">
+        <a id="hdr-site-link" class="k-pill-link" href="https://www.konacn.com/products/" target="_blank" rel="noopener noreferrer">konacn.com Catalog</a>
+        <a id="hdr-guide-link" class="k-pill-link" href="https://www.konacn.com/news/fishing-hook-size-chart-japanese-vs-western-millimeter-guide/" target="_blank" rel="noopener noreferrer">Size Guide</a>
+        <button id="lang-toggle" type="button" class="k-lang-btn">中文 / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="k-wrap k-main">
+    <nav class="k-tabs" role="tablist" aria-label="Tool Sections">
+      <button class="k-tab is-active" role="tab" aria-selected="true" data-tab="hook" id="tab-btn-hook">1. Hook Size Converter</button>
+      <button class="k-tab" role="tab" aria-selected="false" data-tab="caliper" id="tab-btn-caliper">2. 1:1 True-Size Matcher</button>
+      <button class="k-tab" role="tab" aria-selected="false" data-tab="pe" id="tab-btn-pe">3. PE Line &amp; Hook Wire</button>
+      <button class="k-tab" role="tab" aria-selected="false" data-tab="reg" id="tab-btn-reg">4. 2026 Compliance</button>
+    </nav>
+
+    <!-- TAB 1: HOOK SIZE CONVERTER -->
+    <section id="panel-hook" class="k-panel is-active" role="tabpanel">
+      <div class="k-grid-2">
+        <div class="k-card">
+          <h2 id="t1-input-title">Lookup Mode &amp; Parameters</h2>
+          <div class="k-seg" id="hook-mode-seg">
+            <button type="button" class="k-seg-btn is-active" data-hmode="jp" id="hm-jp">Japanese Size</button>
+            <button type="button" class="k-seg-btn" data-hmode="gape" id="hm-gape">By Gape (mm)</button>
+            <button type="button" class="k-seg-btn" data-hmode="western" id="hm-western">Western Band</button>
+          </div>
+
+          <div id="hm-box-jp" class="k-field-group">
+            <label for="sel-jp-pattern" id="lbl-jp-pat">Hook Pattern</label>
+            <select id="sel-jp-pattern"></select>
+            <label for="sel-jp-size" id="lbl-jp-size">Japanese Size (#)</label>
+            <select id="sel-jp-size"></select>
+          </div>
+
+          <div id="hm-box-gape" class="k-field-group" hidden>
+            <label for="inp-gape-mm" id="lbl-gape-mm">Measured Hook Gape Width (3.5 – 35.0 mm)</label>
+            <input id="inp-gape-mm" type="number" step="0.1" min="3.5" max="35.0" value="10.8" />
+            <label for="sel-gape-pref" id="lbl-gape-pref">Primary Pattern Focus</label>
+            <select id="sel-gape-pref">
+              <option value="iseama">Iseama</option>
+              <option value="chinu">Chinu</option>
+              <option value="maruseigo">Maruseigo</option>
+            </select>
+          </div>
+
+          <div id="hm-box-western" class="k-field-group" hidden>
+            <label for="sel-western-tier" id="lbl-west-tier">Western Size Tier</label>
+            <select id="sel-western-tier"></select>
+          </div>
+
+          <p class="k-note" id="t1-note">Note: Japanese sizes scale upward as hooks grow (JP #1 &lt; #14), opposite to Western standard numbers (#16 &lt; #1). Baseline reference only; lock 5-point mm drawings for OEM orders.</p>
+        </div>
+
+        <div class="k-card k-result-card">
+          <div class="k-res-head">
+            <h2 id="t1-res-title">Conversion Result</h2>
+            <button type="button" class="k-copy-btn" id="copy-hook-btn">Copy Summary</button>
+          </div>
+          <div id="hook-result-body" class="k-res-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 1:1 TRUE-SIZE SCREEN MATCHER -->
+    <section id="panel-caliper" class="k-panel" role="tabpanel" hidden>
+      <div class="k-grid-2">
+        <div class="k-card">
+          <h2 id="t2-cal-title">Step A · Screen Scale Calibration (ISO/IEC 7810 ID-1)</h2>
+          <p class="k-note" id="t2-cal-desc">Hold a standard bank/credit card (width 85.60 mm) against the blue bar below and adjust the scale slider until the edges align cleanly.</p>
+          <div class="k-card-calib-stage">
+            <div id="calib-card-box" class="k-calib-bar" style="width: 240px;">
+              <span>85.60 mm Bank Card Ref</span>
+            </div>
+          </div>
+          <div class="k-slider-row">
+            <button type="button" class="k-step-btn" id="px-minus" aria-label="Decrease px per mm">-</button>
+            <input id="rng-px-per-mm" type="range" min="2.4" max="7.2" step="0.02" value="3.78" />
+            <button type="button" class="k-step-btn" id="px-plus" aria-label="Increase px per mm">+</button>
+            <span class="k-mono-badge" id="val-px-per-mm">3.78 px/mm</span>
+          </div>
+          <div class="k-preset-row">
+            <button type="button" class="k-mini-btn" data-px="3.78">96 DPI Std (3.78)</button>
+            <button type="button" class="k-mini-btn" data-px="4.32">MacBook ~110 PPI (4.32)</button>
+            <button type="button" class="k-mini-btn" data-px="6.0">Mobile Scale (6.00)</button>
+          </div>
+
+          <h2 id="t2-gape-title" style="margin-top:18px;">Step B · Slide to Match Your Hook Gape</h2>
+          <div class="k-slider-row">
+            <button type="button" class="k-step-btn" id="gape-minus" aria-label="Decrease gape">-</button>
+            <input id="rng-true-gape" type="range" min="4.0" max="20.0" step="0.2" value="10.8" />
+            <button type="button" class="k-step-btn" id="gape-plus" aria-label="Increase gape">+</button>
+            <span class="k-mono-badge" id="val-true-gape">10.8 mm</span>
+          </div>
+          <div id="caliper-matches" class="k-res-body" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="k-card k-caliper-preview">
+          <h2 id="t2-stage-title">1:1 Screen Caliper &amp; Bend Profile</h2>
+          <p class="k-note" id="t2-stage-hint">Place your physical sample hook flat over the highlighted caliper zone to compare gape clearance and approximate wire thickness.</p>
+          <div class="k-caliper-canvas" id="caliper-canvas">
+            <svg id="caliper-svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="1 to 1 Hook Gape Caliper">
+              <defs>
+                <pattern id="mmGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+                </pattern>
+              </defs>
+              <rect width="240" height="240" fill="url(#mmGrid)" rx="10" />
+              <g id="caliper-draw"></g>
+            </svg>
+          </div>
+          <p class="k-note" id="t2-warning">Warning: Screen CSS pixel density varies across displays/OS scaling; always confirm final OEM tooling with digital calipers on physical samples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PE LINE & HOOK WIRE -->
+    <section id="panel-pe" class="k-panel" role="tabpanel" hidden>
+      <div class="k-grid-2">
+        <div class="k-card">
+          <h2 id="t3-input-title">Line Input &amp; Material</h2>
+          <div class="k-seg" id="line-type-seg">
+            <button type="button" class="k-seg-btn is-active" data-ltype="pe" id="lt-pe">PE Braid</button>
+            <button type="button" class="k-seg-btn" data-ltype="mono" id="lt-mono">Mono / Fluorocarbon</button>
+          </div>
+          <div class="k-seg" id="line-mode-seg" style="margin-top:8px;">
+            <button type="button" class="k-seg-btn is-active" data-lmode="gou" id="lm-gou">JAFTMA Gou</button>
+            <button type="button" class="k-seg-btn" data-lmode="lb" id="lm-lb">Test (lb)</button>
+            <button type="button" class="k-seg-btn" data-lmode="kg" id="lm-kg">Test (kg)</button>
+            <button type="button" class="k-seg-btn" data-lmode="mm" id="lm-mm">Dia (mm)</button>
+          </div>
+          <div id="lm-box-gou" class="k-field-group">
+            <label for="sel-pe-gou" id="lbl-pe-gou">Japanese Line Size (Gou #)</label>
+            <select id="sel-pe-gou"></select>
+          </div>
+          <div id="lm-box-num" class="k-field-group" hidden>
+            <label for="inp-pe-val" id="lbl-pe-val">Value</label>
+            <input id="inp-pe-val" type="number" step="0.01" value="30" />
+          </div>
+          <p class="k-note" id="t3-note">JAFTMA nominal formula: d ≈ 0.165 × √Gou (mm), exact 1 lb = 0.45359237 kg. Strike drag reference = 25%–30% of line test.</p>
+        </div>
+
+        <div class="k-card k-result-card">
+          <div class="k-res-head">
+            <h2 id="t3-res-title">Line Conversion &amp; Hook Pairing</h2>
+            <button type="button" class="k-copy-btn" id="copy-pe-btn">Copy Summary</button>
+          </div>
+          <div id="pe-result-body" class="k-res-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 2026 COMPLIANCE -->
+    <section id="panel-reg" class="k-panel" role="tabpanel" hidden>
+      <div class="k-card">
+        <div class="k-reg-controls">
+          <div>
+            <label for="sel-reg-region" id="lbl-reg-region">Region / Body</label>
+            <select id="sel-reg-region">
+              <option value="all">All Regions (EU / US / CA / UK / IGFA)</option>
+              <option value="eu">European Union (EU 2026/2501)</option>
+              <option value="us">United States (NH / ME / NY / WA)</option>
+              <option value="ca">Canada (Manitoba / BC / AB)</option>
+              <option value="uk">United Kingdom (Carp / Wales NRW)</option>
+              <option value="igfa">IGFA Global Tournament Rules</option>
+            </select>
+          </div>
+          <div>
+            <label for="sel-reg-cat" id="lbl-reg-cat">Rule Category</label>
+            <select id="sel-reg-cat">
+              <option value="all">All Categories</option>
+              <option value="lead_free">Lead-Free / Sinkers &amp; Jigs</option>
+              <option value="barbless">Barbless / Micro-Barb</option>
+              <option value="tournament">Tournament Rigging (IGFA)</option>
+            </select>
+          </div>
+        </div>
+        <div id="reg-list" class="k-reg-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="k-footer">
+    <div class="k-wrap k-footer-inner">
+      <span id="ftr-copy">Open-source MIT Software + CC BY 4.0 Datasets · Published by JiangXi KONA Industrial Co., Ltd.</span>
+      <div class="k-footer-links">
+        <a href="https://www.konacn.com/glossary/" target="_blank" rel="noopener noreferrer">Glossary</a>
+        <a href="https://www.konacn.com/oem-odm/" target="_blank" rel="noopener noreferrer">OEM / ODM</a>
+        <a href="https://www.konacn.com/guides/" target="_blank" rel="noopener noreferrer">Engineering Guides</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

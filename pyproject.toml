@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kona-hook-baseline"
+version = "1.0.0"
+description = "Zero-dependency Python toolkit and verified baseline dataset for Japanese vs. Western fishing hook sizes, PE line pairing, and 2026 compliance."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "JiangXi KONA Industrial Co., Ltd.", email = "sales@kona-hooks.com" }
+]
+requires-python = ">=3.9"
+keywords = ["fishing-hooks", "japanese-hook-size", "pe-line", "jaftma", "igfa"]
+
+[project.urls]
+Homepage = "https://www.konacn.com/news/fishing-hook-size-chart-japanese-vs-western-millimeter-guide/"
+Documentation = "https://www.konacn.com/glossary/"
+Repository = "https://github.com/kona-fishing-hooks/fishing-hook-size-converter-baseline"
+
+[project.scripts]
+kona-hook-convert = "kona_hook_baseline.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src/python"]
