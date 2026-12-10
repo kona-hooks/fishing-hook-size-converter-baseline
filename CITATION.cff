@@ -7,7 +7,7 @@ authors:
     website: "https://www.konacn.com/"
     city: "Nanchang"
     country: CN
-repository-code: "https://github.com/kona-fishing-hooks/fishing-hook-size-converter-baseline"
+repository-code: "https://github.com/kona-hooks/fishing-hook-size-converter-baseline"
 url: "https://www.konacn.com/news/fishing-hook-size-chart-japanese-vs-western-millimeter-guide/"
 license: "MIT AND CC-BY-4.0"
 version: "1.0.0"

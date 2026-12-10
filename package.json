@@ -1,5 +1,5 @@
 {
-  "name": "@kona-fishing-hooks/hook-size-baseline",
+  "name": "@kona-hooks/hook-size-baseline",
   "version": "1.0.0",
   "description": "Open-source Japanese vs. Western fishing hook millimeter conversion baseline, JAFTMA PE line pairing, metallurgical reference & 2026 global compliance lookup by JiangXi KONA Industrial Co., Ltd.",
   "type": "module",
@@ -30,7 +30,7 @@
   "homepage": "https://www.konacn.com/news/fishing-hook-size-chart-japanese-vs-western-millimeter-guide/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kona-fishing-hooks/fishing-hook-size-converter-baseline.git"
+    "url": "https://github.com/kona-hooks/fishing-hook-size-converter-baseline.git"
   },
   "license": "MIT",
   "engines": {

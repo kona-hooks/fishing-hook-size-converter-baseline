@@ -1,10 +1,10 @@
 # Fishing Hook Size Converter Baseline, 1:1 Screen Caliper & 2026 Regulatory Datasets
 
-[![CI](https://github.com/kona-fishing-hooks/fishing-hook-size-converter-baseline/actions/workflows/ci.yml/badge.svg)](https://github.com/kona-fishing-hooks/fishing-hook-size-converter-baseline/actions/workflows/ci.yml)
+[![CI](https://github.com/kona-hooks/fishing-hook-size-converter-baseline/actions/workflows/ci.yml/badge.svg)](https://github.com/kona-hooks/fishing-hook-size-converter-baseline/actions/workflows/ci.yml)
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](#license)
 
 **Live Interactive Tool (GitHub Pages):**  
-https://kona-fishing-hooks.github.io/fishing-hook-size-converter-baseline/
+https://kona-hooks.github.io/fishing-hook-size-converter-baseline/
 
 Open-source engineering baseline, zero-dependency JavaScript & Python CLI/API, and CC BY 4.0 reference datasets maintained by **JiangXi KONA Industrial Co., Ltd.** ([https://www.konacn.com/](https://www.konacn.com/)).
 
@@ -88,3 +88,5 @@ All millimeter tables, steel tensile intervals, and ASTM B117 coating hour range
 
 - **Software (`src/`, `bin/`, `docs/`, `tests/`)**: [MIT License](./LICENSE)
 - **Datasets (`data/`)**: [Creative Commons Attribution 4.0 International (CC BY 4.0)](./LICENSE) — Attribute `JiangXi KONA Industrial Co., Ltd. (https://www.konacn.com/)`.
+
+> **KONA Factory Production & Lab Note**: While the reference CSV benchmarks common global wire designations (72A / 82B / SAE 1080) for buyer comparison, JiangXi KONA's current mass production primarily uses **80D / 90C high-carbon steel and marine stainless steel**. Verified 10-SKU in-house `GB/T 228.1-2021` UTM tensile benchmarks are published at [konacn.com/quality-control/#utm-lab-benchmarks](https://www.konacn.com/quality-control/#utm-lab-benchmarks), and KONA's affiliated Gao'an manufacturing base (Jiangxi Mingo Industrial Co., Ltd.) serves as the 1st Lead Drafting Unit of China Light-Industry Fishing Hook Standard **QB/T 2927.1-2025**.
