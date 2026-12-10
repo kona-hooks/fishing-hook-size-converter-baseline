@@ -10,6 +10,18 @@ Open-source engineering baseline, zero-dependency JavaScript & Python CLI/API, a
 
 ---
 
+<!-- KONA-MEDIA-SHOWCASE -->
+## Live App Preview & Video Demo
+
+[![Watch KONA-09 1:1 Hook Caliper Video Demo](assets/video-demo-poster.png)](https://youtube.com/shorts/hIE6QDQW2oQ)
+
+> **Video Walkthrough**: [Watch on YouTube Shorts (`@KONAHooks`) ↗](https://youtube.com/shorts/hIE6QDQW2oQ) · [Direct MP4 Stream (`konacn.com`) ↗](https://www.konacn.com/assets/shorts2026/kona09-hook-size-caliper.mp4)
+
+| Desktop Web App (`1280×720`) | Mobile Caliper View (`390×844`) |
+| :---: | :---: |
+| ![Desktop Preview](assets/preview-desktop.png) | <img src="assets/preview-mobile.png" alt="Mobile Preview" width="240" /> |
+
+
 ## What This Repository Solves
 
 Tackle importers, lure builders, and anglers regularly run into two costly sizing traps:
